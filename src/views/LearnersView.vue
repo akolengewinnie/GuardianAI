@@ -4,6 +4,18 @@
       <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">My Learners</p>
       <h1 class="text-[1.65rem] font-extrabold leading-tight text-ink">Learner profile</h1>
       <p class="text-sm text-muted">Every child is different. No diagnosis, no prescriptions.</p>
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <p class="truncate text-xs font-semibold text-muted">
+          {{ currentUser?.name || currentUser?.email }}
+        </p>
+        <button
+          type="button"
+          class="min-h-11 shrink-0 rounded-full px-3 text-sm font-bold text-secondary"
+          @click="signOut"
+        >
+          Sign out
+        </button>
+      </div>
     </header>
 
     <div class="flex gap-2 overflow-x-auto pb-1">
@@ -174,9 +186,11 @@
 
 <script setup>
 import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import ChecklistCard from '../components/ChecklistCard.vue'
 import { generateChecklists } from '../lib/api.js'
 import { ageGroupFor } from '../lib/checklistsByAge.js'
+import { useAuth } from '../stores/useAuth.js'
 import { useGuardian } from '../stores/useGuardian.js'
 
 const SUGGESTED = ['scooter', 'painting', 'blocks', 'dinosaurs', 'music', 'water', 'trains', 'animals']
@@ -186,6 +200,8 @@ const batteryLevels = [
   { key: 'red', label: 'Red', color: 'text-secondary', placeholder: 'What red looks like for this child' },
 ]
 
+const router = useRouter()
+const { currentUser, logout } = useAuth()
 const { learners, activeLearner, selectLearner, addLearner, updateLearner } = useGuardian()
 
 const form = reactive(cloneLearner(activeLearner.value))
@@ -267,6 +283,11 @@ async function onAgeEntered() {
   } finally {
     loadingChecklists.value = false
   }
+}
+
+async function signOut() {
+  logout()
+  await router.replace('/auth')
 }
 
 function save() {

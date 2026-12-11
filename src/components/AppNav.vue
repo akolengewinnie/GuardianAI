@@ -6,14 +6,14 @@
     <ul class="mx-auto grid max-w-md grid-cols-3 px-2 py-2">
       <li v-for="item in items" :key="item.to">
         <RouterLink
-          v-slot="{ href, navigate, isActive, isExactActive }"
+          v-slot="{ href, navigate, isActive }"
           :to="item.to"
           custom
         >
           <a
             :href="href"
             class="flex min-h-12 flex-col items-center justify-center rounded-xl px-2 text-[13px] font-semibold"
-            :class="(item.to === '/' ? isExactActive : isActive) ? 'bg-primary/10 text-primary' : 'text-muted'"
+            :class="isActive ? 'bg-primary/10 text-primary' : 'text-muted'"
             @click="navigate"
           >
             {{ item.label }}
@@ -26,7 +26,7 @@
 
 <script setup>
 const items = [
-  { to: '/', label: 'Learners' },
+  { to: '/learners', label: 'Learners' },
   { to: '/plan', label: "Today's Plan" },
   { to: '/progress', label: 'Progress' },
 ]
